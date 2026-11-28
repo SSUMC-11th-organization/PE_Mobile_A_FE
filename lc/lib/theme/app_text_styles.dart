@@ -34,6 +34,13 @@ class AppTextStyles {
     fontWeight: FontWeight.w600,
   );
 
+  static const TextStyle bodySmall = TextStyle(
+    fontFamily: 'Manrope',
+    fontSize: 14,
+    color: AppColors.gray,
+    height: 20 / 14,
+  );
+
   static const TextStyle bodyMedium = TextStyle(
     fontFamily: 'Manrope',
     fontSize: 16,
