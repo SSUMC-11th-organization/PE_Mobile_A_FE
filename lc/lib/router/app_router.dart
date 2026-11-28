@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../data/services/app_info_service.dart';
 import '../data/services/member_api_service.dart';
 import '../data/services/rating_api_service.dart';
 import '../data/services/sign_up_service.dart';
 import '../data/services/tmdb_movie_service.dart';
 import '../models/movie_detail_args.dart';
+import '../screens/about_screen.dart';
 import '../screens/edit_profile_screen.dart';
 import '../screens/home_screen.dart';
 import '../screens/login_screen.dart';
@@ -19,6 +21,7 @@ import '../screens/my_page_screen.dart';
 import '../screens/my_ratings_screen.dart';
 import '../screens/signup_screen.dart';
 import '../screens/splash_screen.dart';
+import '../view_models/about_view_model.dart';
 import '../view_models/auth_view_model.dart';
 import '../view_models/edit_profile_view_model.dart';
 import '../view_models/movie_home_view_model.dart';
@@ -134,6 +137,16 @@ class AppRouter {
                           context.read<AuthViewModel>(),
                         )..load(),
                         child: const MyRatingsScreen(),
+                      ),
+                ),
+                GoRoute(
+                  path: 'about', // 최종 경로: /my/about
+                  // 앱 정보 화면은 하단 NavigationBar 없이 root Navigator 위에 연다.
+                  parentNavigatorKey: rootNavigatorKey,
+                  builder: (context, state) =>
+                      ChangeNotifierProvider<AboutViewModel>(
+                        create: (_) => AboutViewModel(AppInfoService())..load(),
+                        child: const AboutScreen(),
                       ),
                 ),
                 GoRoute(

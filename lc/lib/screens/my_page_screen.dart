@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import '../data/models/member_info.dart';
 import '../theme/app_colors.dart';
 import '../view_models/auth_view_model.dart';
+import 'about_screen.dart';
 import '../widgets/movielog_button.dart';
 import '../widgets/stat_item.dart';
 
@@ -23,6 +24,13 @@ class MyPageScreen extends StatelessWidget {
         titleSpacing: 16,
         title: const Text('내 프로필'),
         actions: [
+          // 10주차: 앱 정보 진입점. 로그아웃 버튼 왼쪽에 둔다.
+          IconButton(
+            tooltip: '앱 정보',
+            icon: const Icon(Icons.info_outline, size: 22),
+            color: AppColors.violet,
+            onPressed: () => context.push(AboutScreen.routePath),
+          ),
           IconButton(
             tooltip: '로그아웃',
             icon: const Icon(Icons.logout, size: 22),
